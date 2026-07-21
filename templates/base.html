@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Madridista Corner{% endblock %}</title>
+    
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+
+<!-- Background Gambar Stadion Bernabeu -->
+<body class="font-sans text-gray-800 flex flex-col min-h-screen bg-cover bg-center bg-fixed" 
+      style="background-image: url('/static/img/bernabeu.jpg');">
+
+    <!-- Navigation Bar dengan background light grey (#d9d9d9) -->
+    <nav class="bg-[#d9d9d9] shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <!-- Sisi Kiri: Logo + Nama Website (Semuanya sekarang bisa diklik sebagai Home) -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="/" class="flex items-center gap-3 text-2xl font-bold tracking-wide">
+                        <img src="{{ url_for('static', filename='img/madrid-logo.png') }}" alt="Real Madrid Logo" class="w-10 h-10 object-contain">
+                        <span class="font-batangas text-navbar-gradient">Madridista Corner</span>
+                    </a>
+                </div>
+                
+                <!-- Sisi Kanan: Menu Navigasi (Menu Home ditambahkan) -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-800 hover:text-blue-900 font-semibold text-base transition">Home</a>
+                    <a href="/schedule" class="text-gray-800 hover:text-blue-900 font-semibold text-base transition">Match Schedule</a>
+                    <a href="/standings" class="text-gray-800 hover:text-blue-900 font-semibold text-base transition">Standings</a>
+                    <a href="/squad" class="text-gray-800 hover:text-blue-900 font-semibold text-base transition">Squad & Manager</a>
+                    <a href="/transfer" class="text-gray-800 hover:text-blue-900 font-semibold text-base transition">Transfer</a>
+                </div>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama Website -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950/90 backdrop-blur-sm text-gray-400 py-6 text-center text-sm border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Madridista Corner. Dibuat khusus untuk fans Real Madrid.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

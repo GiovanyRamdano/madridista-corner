@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 50px auto; padding: 20px; font-family: sans-serif; color: white;">
+    
+    <!-- Tombol Kembali -->
+    <a href="{{ url_for('squad') }}" style="color: #f8c822; text-decoration: none; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 30px; font-weight: bold;">
+        ← Back to Squad
+    </a>
+
+    <!-- Header Profil Player -->
+    <div style="background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.15); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);">
+        
+        <!-- Foto Player Besar -->
+        <div style="width: 220px; height: 280px; border-radius: 15px; overflow: hidden; border: 3px solid #f8c822; background: #222;">
+            <img src="{{ url_for('static', filename='img/' ~ player.shirtNumber ~ '.jpg') }}" 
+                 alt="{{ player.name }}" 
+                 style="width: 100%; height: 100%; object-fit: cover; object-position: top center;"
+                 onerror="this.src='https://api.dicebear.com/7.x/initials/svg?seed={{ player.name }}&amp;backgroundColor=f8c822&amp;color=111';">
+        </div>
+
+        <!-- Detail Profil & Kontrak -->
+        <div style="flex: 1; min-width: 280px;">
+            <span style="background: rgba(248, 200, 34, 0.2); color: #f8c822; padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
+                {{ player.position }}
+            </span>
+            <h1 style="font-size: 2.5rem; margin: 15px 0 10px 0; font-family: 'Montserrat', sans-serif;">{{ player.name }}</h1>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; font-size: 0.95rem; color: #ccc;">
+                <div>🌍 <strong>Nationality:</strong> {{ player.nationality }}</div>
+                <div>📅 <strong>Born:</strong> {{ player.dateOfBirth }}</div>
+                <div>📝 <strong>Contract Until:</strong> {{ player.contract.duration }}</div>
+                <div>💰 <strong>Transfer Fee:</strong> {{ player.contract.fee }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Statistik All-Time -->
+    <h2 style="text-align: center; color: #fff; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 1.5rem; margin: 40px 0 20px 0; text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+        Real Madrid All-Time Statistics
+    </h2>
+
+    <!-- KOLOM STATISTIK TRANSPARAN -->
+    <div style="background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.15); max-width: 900px; margin: 0 auto 50px auto; padding: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);">
+        
+        {% if player.position == 'Goalkeeper' %}
+        <!-- TAMPILAN KHUSUS KIPER (4 KOLOM) -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 10px;">
+            <!-- Matches -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #fff; margin: 0; line-height: 1;">{{ player.matches|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Matches</p>
+            </div>
+
+            <!-- Goals Conceded -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #ff3838; margin: 0; line-height: 1;">{{ player.conceded|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Conceded</p>
+            </div>
+
+            <!-- Cleansheets -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #f8c822; margin: 0; line-height: 1;">{{ player.cleansheets|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Cleansheets</p>
+            </div>
+
+            <!-- Saves -->
+            <div style="padding: 10px;">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #00a8ff; margin: 0; line-height: 1;">{{ player.saves|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Saves</p>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- TAMPILAN PEMAIN BIASA (5 KOLOM) -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; gap: 10px;">
+            <!-- Matches -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #fff; margin: 0; line-height: 1;">{{ player.matches|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Matches</p>
+            </div>
+
+            <!-- Goals -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #f8c822; margin: 0; line-height: 1;">{{ player.goals|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Goals</p>
+            </div>
+
+            <!-- Assists -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #00a8ff; margin: 0; line-height: 1;">{{ player.assists|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Assists</p>
+            </div>
+
+            <!-- Yellow Cards -->
+            <div style="padding: 10px; border-right: 1px solid rgba(255,255,255,0.1);">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #ffaa00; margin: 0; line-height: 1;">{{ player.yellowCards|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Yellows</p>
+            </div>
+
+            <!-- Red Cards -->
+            <div style="padding: 10px;">
+                <h1 style="font-size: 3rem; font-weight: 800; color: #ff3838; margin: 0; line-height: 1;">{{ player.redCards|default(0) }}</h1>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 8px 0 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Reds</p>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

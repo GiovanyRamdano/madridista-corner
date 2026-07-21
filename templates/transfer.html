@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: 'Montserrat', sans-serif; color: white;">
+    
+    <h1 style="text-align: center; text-transform: uppercase; letter-spacing: 2px; font-size: 2.5rem; margin-bottom: 40px; text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+        Live Transfer Center 
+    </h1>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+        
+        <!-- KOLOM ARRIVALS (IN) -->
+        <div>
+            <h2 style="color: #2ed573; border-bottom: 2px solid rgba(46, 213, 115, 0.5); padding-bottom: 10px; margin-bottom: 20px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px;">
+                <span>📥</span> Arrivals
+            </h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <!-- Looping ambil dari transfers.arrivals -->
+                {% for t in transfers.arrivals %}
+                <div style="background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px); border-radius: 12px; border: 1px solid rgba(46, 213, 115, 0.2); padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); border-left: 5px solid #2ed573; transition: transform 0.2s ease;">
+                    
+                    <h3 style="margin: 0 0 12px 0; color: #fff; font-size: 1.4rem;">
+                        {{ t.name }} <span style="font-size: 0.9rem; color: #aaa; font-weight: normal;">({{ t.position }})</span>
+                    </h3>
+                    
+                    <!-- Grid diubah jadi 2 kolom biar muat Gaji & Kontrak -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.95rem; color: #ccc;">
+                        <div><span style="color: #888;">From:</span> <br><strong style="font-size: 1.1rem; color: #fff;">{{ t.from_club }}</strong></div>
+                        <div><span style="color: #888;">Transfer Fee:</span> <br><strong style="color: #f8c822; font-size: 1.1rem;">{{ t.fee }}</strong></div>
+                        <div><span style="color: #888;">Salary:</span> <br><strong style="font-size: 1.1rem; color: #fff;">{{ t.salary }}</strong></div>
+                        <div><span style="color: #888;">Contract:</span> <br><strong style="font-size: 1.1rem; color: #fff;">{{ t.contract_until }}</strong></div>
+                    </div>
+                </div>
+                {% else %}
+                <p style="color: #888; font-style: italic;">No arrivals found yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- KOLOM DEPARTURES (OUT) -->
+        <div>
+            <h2 style="color: #ff4757; border-bottom: 2px solid rgba(255, 71, 87, 0.5); padding-bottom: 10px; margin-bottom: 20px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px;">
+                <span>📤</span> Departures
+            </h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <!-- Looping ambil dari transfers.departures -->
+                {% for t in transfers.departures %}
+                <div style="background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px); border-radius: 12px; border: 1px solid rgba(255, 71, 87, 0.2); padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); border-left: 5px solid #ff4757; transition: transform 0.2s ease;">
+                    
+                    <h3 style="margin: 0 0 12px 0; color: #fff; font-size: 1.4rem;">
+                        {{ t.name }} <span style="font-size: 0.9rem; color: #aaa; font-weight: normal;">({{ t.position }})</span>
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.95rem; color: #ccc;">
+                        <div><span style="color: #888;">To:</span> <br><strong style="font-size: 1.1rem; color: #fff;">{{ t.to_club }}</strong></div>
+                        <div><span style="color: #888;">Transfer Fee:</span> <br><strong style="color: #f8c822; font-size: 1.1rem;">{{ t.fee }}</strong></div>
+                    </div>
+                </div>
+                {% else %}
+                <p style="color: #888; font-style: italic;">No departures found yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    div[style*="border-left"] {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    div[style*="border-left"]:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+    }
+</style>
+{% endblock %}

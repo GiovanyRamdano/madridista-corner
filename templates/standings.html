@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 40px auto; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(12px); border-radius: 20px; padding: 30px; color: white; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);">
+    
+    <h2 style="text-align: center; margin-bottom: 20px; font-family: 'Batangas', sans-serif; color: #f8c822;">
+        Klasemen Musim 2026/2027
+    </h2>
+
+    <!-- TAB BUTTONS -->
+    <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 25px;">
+        <a href="/standings/laliga" style="padding: 10px 25px; border-radius: 12px; text-decoration: none; font-family: sans-serif; font-weight: bold; font-size: 0.9rem; transition: all 0.3s ease;
+            {% if active_tab == 'laliga' %} background: #f8c822; color: #111; box-shadow: 0 0 15px rgba(248, 200, 34, 0.4);
+            {% else %} background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.2); {% endif %}">
+            🇪🇸 LA LIGA
+        </a>
+        <a href="/standings/ucl" style="padding: 10px 25px; border-radius: 12px; text-decoration: none; font-family: sans-serif; font-weight: bold; font-size: 0.9rem; transition: all 0.3s ease;
+            {% if active_tab == 'ucl' %} background: #f8c822; color: #111; box-shadow: 0 0 15px rgba(248, 200, 34, 0.4);
+            {% else %} background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.2); {% endif %}">
+            ⭐ CHAMPIONS LEAGUE
+        </a>
+    </div>
+    
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-family: sans-serif;">
+            <thead>
+                <tr style="border-bottom: 2px solid rgba(255,255,255,0.2); font-size: 0.9rem; text-transform: uppercase; color: #ccc;">
+                    <th style="padding: 12px; text-align: center;">Pos</th>
+                    <th style="padding: 12px; text-align: left;">Klub</th>
+                    <th style="padding: 12px; text-align: center;">Main</th>
+                    <th style="padding: 12px; text-align: center;">M</th>
+                    <th style="padding: 12px; text-align: center;">S</th>
+                    <th style="padding: 12px; text-align: center;">K</th>
+                    <th style="padding: 12px; text-align: center; color: white;">Poin</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for team in table %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;
+                    {% if team.team.id == 86 %} background: rgba(255, 255, 255, 0.15); font-weight: bold; border-left: 4px solid #f8c822; {% endif %}">
+                    
+                    <td style="padding: 12px; text-align: center;">{{ team.position }}</td>
+                    
+                    <td style="padding: 12px; display: flex; align-items: center; gap: 12px;">
+                        <img src="{{ team.team.crest }}" alt="Logo" width="30" style="border-radius: 50%;"> 
+                        <span>{{ team.team.name }}</span>
+                    </td>
+                    
+                    <td style="padding: 12px; text-align: center;">{{ team.playedGames }}</td>
+                    <td style="padding: 12px; text-align: center;">{{ team.won }}</td>
+                    <td style="padding: 12px; text-align: center;">{{ team.draw }}</td>
+                    <td style="padding: 12px; text-align: center;">{{ team.lost }}</td>
+                    
+                    <td style="padding: 12px; text-align: center; font-weight: bold; color: #f8c822; font-size: 1.1rem;">
+                        {{ team.points }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

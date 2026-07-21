@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Madridista Corner{% endblock %}
+
+{% block content %}
+<!-- Hero Section (Ukuran persis w:1919px (full) dan h:236px dengan Transparansi 47%) -->
+<header class="header-bg-gradient text-white w-full max-w-[1919px] h-[236px] flex flex-col justify-center items-center mx-auto shadow-lg border-b border-white/10">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <!-- Judul Utama: Font Batangas & Linear Gradient Emas-Hitam -->
+        <h1 class="text-4xl md:text-5xl font-bold mb-3 text-title-gradient tracking-wide font-batangas drop-shadow-md">
+            ¡Hasta el Final, Vamos Real!
+        </h1>
+        <!-- Bagian Deskripsi Hero (Ubah ke text-base md:text-lg) -->
+        <p class="text-lg md:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-light">
+            The most comprehensive automated information hub for Madridistas. Track the schedule, standings, squad, and transfer market in real-time.
+        </p>
+    </div>
+</header>
+
+<!-- Area Fitur Utama (3 Kolom Kartu Kaca dengan Transparansi 45% & Alignment Center) -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Kartu 1: Match Schedule (Alignment Center) -->
+        <div class="glass-card p-8 rounded-[32px] shadow-xl border border-white/20 flex flex-col justify-between min-h-[280px] hover:scale-102 transition-transform duration-300 text-center items-center">
+            <div>
+                <h3 class="font-extrabold text-2xl mb-3 text-blue-950 tracking-tight">Match Schedule</h3>
+                <p class="text-gray-900/90 text-lg font-medium leading-relaxed mb-6">
+                    Check the match recap and details for Real Madrid's next game (WIB time).
+                </p>
+            </div>
+            <!-- Tombol Gradasi Membulat Sesuai Canva -->
+            <a href="/schedule" class="inline-block bg-gradient-to-r from-blue-950 to-indigo-800 text-white px-8 py-3.5 rounded-full text-base font-extrabold tracking-wider hover:brightness-110 transition duration-300 shadow-lg">
+                Check Schedule
+            </a>
+        </div>
+
+        <!-- Kartu 2: Standings (Telah Diisi & Alignment Center) -->
+        <div class="glass-card p-8 rounded-[32px] shadow-xl border border-white/20 flex flex-col justify-between min-h-[280px] hover:scale-102 transition-transform duration-300 text-center items-center">
+            <div>
+                <h3 class="font-extrabold text-2xl mb-3 text-blue-950 tracking-tight">Standings</h3>
+                <p class="text-gray-900/90 text-lg font-medium leading-relaxed mb-6">
+                    Monitor Real Madrid's current position and points in the official La Liga standings.
+                </p>
+            </div>
+            <a href="/standings" class="inline-block bg-gradient-to-r from-blue-950 to-indigo-800 text-white px-8 py-3.5 rounded-full text-base font-extrabold tracking-wider hover:brightness-110 transition duration-300 shadow-lg">
+                Check Standings
+            </a>
+        </div>
+
+        <!-- Kartu 3: Squad & Manager (Telah Diisi & Alignment Center) -->
+        <div class="glass-card p-8 rounded-[32px] shadow-xl border border-white/20 flex flex-col justify-between min-h-[280px] hover:scale-102 transition-transform duration-300 text-center items-center">
+            <div>
+                <h3 class="font-extrabold text-2xl mb-3 text-blue-950 tracking-tight">Squad & Manager</h3>
+                <p class="text-gray-900/90 text-lg font-medium leading-relaxed mb-6">
+                    Explore player profiles, squad structure, positions, and management details.
+                </p>
+            </div>
+            <a href="/squad" class="inline-block bg-gradient-to-r from-blue-950 to-indigo-800 text-white px-8 py-3.5 rounded-full text-base font-extrabold tracking-wider hover:brightness-110 transition duration-300 shadow-lg">
+                Check Squad
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

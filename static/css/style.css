@@ -1,0 +1,40 @@
+@font-face {
+    font-family: 'Batangas';
+    src: url('Batangas.otf') format('opentype'),
+         url('Batangas.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Class font khusus */
+.font-batangas {
+    font-family: 'Batangas', Georgia, serif;
+}
+
+/* 1. Background Header: Linear Gradient 180° (#000000 ke #27265b) dengan Transparansi 47% (0.47) */
+.header-bg-gradient {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.47) 0%, rgba(39, 38, 91, 0.47) 100%);
+}
+
+/* Warna Judul: Linear Gradient 180° (#000000 ke #ffcc59) */
+.text-title-gradient {
+    background: linear-gradient(180deg, #000000 0%, #ffcc59 100%);
+    -webkit-background-clip: text;
+    background-clip: text; /* <-- Tambahkan baris standar ini */
+    -webkit-text-fill-color: transparent;
+}
+
+/* 2. Font Navbar: Circular Gradient at 0% 0% (#000000 ke #efa600) */
+.text-navbar-gradient {
+    background: radial-gradient(circle at 0% 0%, #000000 0%, #efa600 100%);
+    -webkit-background-clip: text;
+    background-clip: text; /* <-- Tambahkan baris standar ini juga */
+    -webkit-text-fill-color: transparent;
+}
+
+/* 4. Warna Element Kartu: White dengan Transparency 45% */
+.glass-card {
+    background-color: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}

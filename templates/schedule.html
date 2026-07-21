@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Match Schedule | Madridista Corner{% endblock %}
+
+{% block content %}
+<!-- Hero Section (Banner Atas) -->
+<header class="header-bg-gradient text-white w-full max-w-[1919px] h-[236px] flex flex-col justify-center items-center mx-auto shadow-lg border-b border-white/10">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-3 text-title-gradient tracking-wide font-batangas drop-shadow-md">
+            Match Schedule
+        </h1>
+        <p class="text-base md:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-light">
+            Check the upcoming fixtures, match details, and kick-off times for Real Madrid.
+        </p>
+    </div>
+</header>
+
+<!-- Area Daftar Pertandingan -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="space-y-6">
+        
+        {% for match in matches %}
+        <!-- Kartu Pertandingan (Glassmorphism) -->
+        <div class="glass-card p-6 rounded-3xl shadow-xl border border-white/20 flex flex-col md:flex-row items-center justify-between hover:bg-white/30 transition-all duration-300">
+            
+            <!-- Tanggal & Kompetisi -->
+            <div class="text-center md:text-left mb-6 md:mb-0 w-full md:w-1/4">
+                <p class="text-sm font-bold text-gray-800 uppercase tracking-widest mb-1">{{ match.competition }}</p>
+                <p class="text-lg font-extrabold text-blue-950">{{ match.date }}</p>
+                <p class="text-base font-semibold text-gray-800 mt-1">{{ match.time }}</p>
+            </div>
+
+            <!-- Tim yang Bertanding (Kiri VS Kanan) -->
+            <div class="flex items-center justify-center space-x-6 w-full md:w-2/4">
+                
+                <!-- Tim Tuan Rumah (Home) -->
+                <div class="flex flex-col items-center w-24">
+                    <img src="{{ match.home_logo }}" alt="Home" class="w-16 h-16 object-contain mb-2 drop-shadow-md">
+                    <p class="text-base font-bold text-center text-blue-950 mt-2">{{ match.home_team }}</p>
+                </div>
+                
+                <!-- Label VS -->
+                <div class="flex flex-col items-center">
+                    <span class="bg-blue-950 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-inner">VS</span>
+                </div>
+
+                <!-- Tim Tamu (Away) -->
+                <div class="flex flex-col items-center w-24">
+                    <img src="{{ match.away_logo }}" alt="Away" class="w-16 h-16 object-contain mb-2 drop-shadow-md">
+                    <p class="text-base font-bold text-center text-blue-950 mt-2">{{ match.away_team }}</p>
+                </div>
+
+            </div>
+
+            <!-- Stadion & Tombol Detail -->
+            <div class="text-center md:text-right mt-6 md:mt-0 w-full md:w-1/4 flex flex-col items-center md:items-end">
+                <p class="text-sm font-bold text-gray-800 mb-3">{{ match.stadium }}</p>
+                <button class="bg-gradient-to-r from-blue-950 to-indigo-800 text-white px-7 py-3 rounded-full text-sm font-extrabold tracking-widest hover:brightness-110 transition shadow-lg uppercase">
+                    Preview
+                </button>
+            </div>
+            
+        </div>
+        {% endfor %}
+        
+    </div>
+</div>
+{% endblock %}
